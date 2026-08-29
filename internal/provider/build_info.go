@@ -125,6 +125,8 @@ func flattenBuildInfo(ctx context.Context, buildInfo *apiclient.BuildInfo, prior
 
 	priorData := buildInfoModel{}
 	if !prior.IsNull() && !prior.IsUnknown() {
+		// prior always comes from this resource's own schema, so its attribute
+		// types match buildInfoModel and As cannot fail on a type mismatch.
 		_ = prior.As(ctx, &priorData, basetypes.ObjectAsOptions{})
 	}
 
